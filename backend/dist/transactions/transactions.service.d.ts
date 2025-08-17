@@ -1,0 +1,31 @@
+import { Model } from 'mongoose';
+import { TransactionDocument } from '../schemas/transaction.schema';
+import { CreateTransactionDto } from './dto/create-transaction.dto';
+import { ApproveTransactionDto } from './dto/approve-transaction.dto';
+import { TransactionSearchDto } from '../common/dto/search.dto';
+import { PaginationDto, PaginatedResponseDto } from '../common/dto/pagination.dto';
+import { PaginationService } from '../common/services/pagination.service';
+import { ITransactionResponse, ITransactionSummary } from '../common/interfaces/transaction.interface';
+import { CustomersService } from '../customers/customers.service';
+import { UsersService } from '../users/users.service';
+export declare class TransactionsService {
+    private transactionModel;
+    private customersService;
+    private usersService;
+    private paginationService;
+    constructor(transactionModel: Model<TransactionDocument>, customersService: CustomersService, usersService: UsersService, paginationService: PaginationService);
+    create(createTransactionDto: CreateTransactionDto, createdBy: string): Promise<ITransactionResponse>;
+    findAll(searchDto?: TransactionSearchDto, paginationDto?: PaginationDto): Promise<PaginatedResponseDto<ITransactionResponse>>;
+    findPending(): Promise<ITransactionResponse[]>;
+    findOne(id: string): Promise<ITransactionResponse>;
+    approve(id: string, approvedBy: string, approvalData?: ApproveTransactionDto): Promise<ITransactionResponse>;
+    reject(id: string, approvedBy: string, approvalData: ApproveTransactionDto): Promise<ITransactionResponse>;
+    cancel(id: string, cancelledBy: string, reason?: string): Promise<ITransactionResponse>;
+    findByCustomer(customerId: string): Promise<ITransactionResponse[]>;
+    getTransactionSummary(): Promise<ITransactionSummary>;
+    getDailyTransactions(date: string): Promise<ITransactionResponse[]>;
+    getMonthlyTransactions(year: number, month: number): Promise<ITransactionResponse[]>;
+    private updateCustomerBalance;
+    private enrichTransaction;
+    private generateReferenceNumber;
+}
